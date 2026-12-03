@@ -1,5 +1,5 @@
 // 综合去广告订阅：红果免费短剧 / 优酷视频 / 懂球帝 / 雷速体育 / 闲鱼
-// 红果：开屏、播放广告、倒计时结束自动上滑下一集（3s后可上滑看下集）
+// 红果：开屏、播放广告、读秒结束自动上滑下一集（上滑继续观看短剧 / 1s后可继续上滑观看短剧）
 // 优酷：开屏、倒计时自动关闭、会员促销弹窗、视频推荐弹窗、播放/暂停广告、卡片/Banner/信息流广告
 // 懂球帝：开屏、首页信息流、弹窗、数据页广告
 // 雷速体育：开屏与通用广告关闭（通用规则，需实机验证）
@@ -8,7 +8,7 @@
 {
   id: 20261122,
   name: "综合去广告-红果/优酷/懂球帝/雷速/闲鱼",
-  version: 10,
+  version: 11,
   author: "JiaSir1990",
   updateUrl: "https://raw.githubusercontent.com/JiaSir1990/gkd/main/gkd.json5",
   checkUpdateUrl: "https://raw.githubusercontent.com/JiaSir1990/gkd/main/gkd.json5",
@@ -62,11 +62,6 @@
           desc: "播放页出现[跳过广告]/[关闭广告]时自动点击",
           enable: true,
           actionCd: 1000,
-          activityIds: [
-            "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
-            "com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity",
-            "com.dragon.read.pages.main.MainFragmentActivity",
-          ],
           rules: [
             {
               key: 0,
@@ -98,132 +93,119 @@
               matches: "TextView[text=\"广告\"] +2 Button[vid=\"close\"][visibleToUser=true]",
             },
           ],
+          matchRoot: true,
+          forcedTime: 12000,
         },
         {
           key: 1,
           name: "广告结束-自动上滑下一集",
-          desc: "出现[上滑继续观看短剧]或[3s后可上滑看下集]时，自动上滑进入下一集",
+          desc: "读秒结束出现[上滑继续观看短剧 / 1s后可继续上滑观看短剧]时自动上滑进入下一集",
           enable: true,
-          actionCd: 2500,
-          activityIds: [
-            "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
-            "com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity",
-            "com.dragon.read.pages.main.MainFragmentActivity",
-          ],
+          actionCd: 1500,
           rules: [
             {
               key: 0,
+              name: "上滑继续观看短剧",
               fastQuery: true,
+              actionDelay: 600,
               swipeArg: {
                 start: {
                   x: "screenWidth/2",
-                  y: "screenHeight * 0.7",
+                  y: "screenHeight * 0.72",
                 },
                 end: {
                   x: "screenWidth/2",
-                  y: "screenHeight * 0.3",
+                  y: "screenHeight * 0.28",
                 },
-                duration: 200,
-              },
-              matches: "[text=\"上滑继续观看短剧\"][visibleToUser=true]",
-            },
-            {
-              key: 1,
-              fastQuery: true,
-              swipeArg: {
-                start: {
-                  x: "screenWidth/2",
-                  y: "screenHeight * 0.7",
-                },
-                end: {
-                  x: "screenWidth/2",
-                  y: "screenHeight * 0.3",
-                },
-                duration: 200,
+                duration: 250,
               },
               matches: "[text*=\"上滑继续观看\"][visibleToUser=true]",
             },
             {
-              key: 2,
+              key: 1,
+              name: "可继续上滑观看短剧",
               fastQuery: true,
+              actionDelay: 600,
               swipeArg: {
                 start: {
                   x: "screenWidth/2",
-                  y: "screenHeight * 0.7",
+                  y: "screenHeight * 0.72",
                 },
                 end: {
                   x: "screenWidth/2",
-                  y: "screenHeight * 0.3",
+                  y: "screenHeight * 0.28",
                 },
-                duration: 200,
+                duration: 250,
               },
-              matches: "[desc*=\"上滑继续观看\"][visibleToUser=true]",
+              matches: "[text*=\"后可继续上滑\" || text*=\"可继续上滑观看\"][visibleToUser=true]",
+            },
+            {
+              key: 2,
+              name: "上滑观看短剧",
+              fastQuery: true,
+              actionDelay: 600,
+              swipeArg: {
+                start: {
+                  x: "screenWidth/2",
+                  y: "screenHeight * 0.72",
+                },
+                end: {
+                  x: "screenWidth/2",
+                  y: "screenHeight * 0.28",
+                },
+                duration: 250,
+              },
+              matches: "[text*=\"上滑观看短剧\"][visibleToUser=true]",
             },
             {
               key: 3,
-              name: "倒计时结束-上滑看下集",
+              name: "上滑看下集",
               fastQuery: true,
-              actionDelay: 2500,
+              actionDelay: 600,
               swipeArg: {
                 start: {
                   x: "screenWidth/2",
-                  y: "screenHeight * 0.7",
+                  y: "screenHeight * 0.72",
                 },
                 end: {
                   x: "screenWidth/2",
-                  y: "screenHeight * 0.3",
+                  y: "screenHeight * 0.28",
                 },
-                duration: 200,
-              },
-              matches: "[text*=\"后可上滑\"][text.length<16][visibleToUser=true]",
-            },
-            {
-              key: 4,
-              name: "上滑看下集文字",
-              fastQuery: true,
-              actionDelay: 2500,
-              swipeArg: {
-                start: {
-                  x: "screenWidth/2",
-                  y: "screenHeight * 0.7",
-                },
-                end: {
-                  x: "screenWidth/2",
-                  y: "screenHeight * 0.3",
-                },
-                duration: 200,
+                duration: 250,
               },
               matches: "[text*=\"上滑看下集\"][visibleToUser=true]",
             },
             {
-              key: 5,
+              key: 4,
               name: "无障碍描述兜底",
               fastQuery: true,
-              actionDelay: 2500,
+              actionDelay: 600,
               swipeArg: {
                 start: {
                   x: "screenWidth/2",
-                  y: "screenHeight * 0.7",
+                  y: "screenHeight * 0.72",
                 },
                 end: {
                   x: "screenWidth/2",
-                  y: "screenHeight * 0.3",
+                  y: "screenHeight * 0.28",
                 },
-                duration: 200,
+                duration: 250,
               },
-              matches: "[desc*=\"后可上滑\" || desc*=\"上滑看下集\"][visibleToUser=true]",
+              anyMatches: [
+                "[desc*=\"上滑继续观看\"][visibleToUser=true]",
+                "[desc*=\"可继续上滑\"][visibleToUser=true]",
+                "[desc*=\"上滑观看短剧\"][visibleToUser=true]",
+              ],
             },
           ],
+          matchRoot: true,
+          forcedTime: 15000,
         },
         {
           key: 2,
-          name: "兜底-广告遮挡时每5秒上滑（默认关闭）",
-          desc: "广告层遮挡[选集]时每5秒上滑一次；正常播放不触发。若上一组无效可手动开启",
+          name: "兜底-广告页每4秒上滑（默认关闭）",
+          desc: "出现[查看详情]+[直播中/已售]等广告元素、且有上滑提示时定时上滑；正常播放不触发。前两组无效时手动开启",
           enable: false,
-          activityIds: [
-            "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
-            "com.dragon.read.component.shortvideo.impl.fullscreen.ShortSeriesLandActivity",
-          ],
           rules: [
             {
               key: 0,
@@ -233,20 +215,25 @@
               swipeArg: {
                 start: {
                   x: "screenWidth/2",
-                  y: "screenHeight * 0.7",
+                  y: "screenHeight * 0.72",
                 },
                 end: {
                   x: "screenWidth/2",
-                  y: "screenHeight * 0.3",
+                  y: "screenHeight * 0.28",
                 },
-                duration: 200,
+                duration: 250,
               },
+              matches: "[text*=\"上滑\"][text.length<20][visibleToUser=true]",
               excludeMatches: [
                 "[text=\"选集\" || text*=\"剧评\"][visibleToUser=true]",
                 "[text*=\"剧备字\" || text=\"全屏观看\"][height>0]",
-                "TextView[text$=\"%\"][text.length<5][height>-50 && height<1]",
               ],
-              matches: "[text=\"选集\"][visibleToUser=false]",
+              anyMatches: [
+                "[text=\"查看详情\"][visibleToUser=true]",
+                "[text*=\"直播中\"][text.length<6][visibleToUser=true]",
+                "[text*=\"已售\"][text.length<10][visibleToUser=true]",
+                "[text*=\"旗舰店\"][visibleToUser=true]",
+              ],
             },
           ],
         },
