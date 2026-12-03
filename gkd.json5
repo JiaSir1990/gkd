@@ -1,5 +1,5 @@
 // 综合去广告订阅：红果免费短剧 / 优酷视频 / 懂球帝 / 雷速体育 / 闲鱼
-// 红果：开屏、播放广告、广告后自动上滑下一集
+// 红果：开屏、播放广告、倒计时结束自动上滑下一集（3s后可上滑看下集）
 // 优酷：开屏、倒计时自动关闭、会员促销弹窗、视频推荐弹窗、播放/暂停广告、卡片/Banner/信息流广告
 // 懂球帝：开屏、首页信息流、弹窗、数据页广告
 // 雷速体育：开屏与通用广告关闭（通用规则，需实机验证）
@@ -7,8 +7,8 @@
 // 维护: JiaSir1990
 {
   id: 20261122,
-  name: "综合去广告-红果/优酷/懂球帝/雷速",
-  version: 9,
+  name: "综合去广告-红果/优酷/懂球帝/雷速/闲鱼",
+  version: 10,
   author: "JiaSir1990",
   updateUrl: "https://raw.githubusercontent.com/JiaSir1990/gkd/main/gkd.json5",
   checkUpdateUrl: "https://raw.githubusercontent.com/JiaSir1990/gkd/main/gkd.json5",
@@ -102,7 +102,7 @@
         {
           key: 1,
           name: "广告结束-自动上滑下一集",
-          desc: "读秒结束出现[上滑继续观看短剧]时，自动从下往上滑，直接进入下一集",
+          desc: "出现[上滑继续观看短剧]或[3s后可上滑看下集]时，自动上滑进入下一集",
           enable: true,
           actionCd: 2500,
           activityIds: [
@@ -158,6 +158,60 @@
                 duration: 200,
               },
               matches: "[desc*=\"上滑继续观看\"][visibleToUser=true]",
+            },
+            {
+              key: 3,
+              name: "倒计时结束-上滑看下集",
+              fastQuery: true,
+              actionDelay: 2500,
+              swipeArg: {
+                start: {
+                  x: "screenWidth/2",
+                  y: "screenHeight * 0.7",
+                },
+                end: {
+                  x: "screenWidth/2",
+                  y: "screenHeight * 0.3",
+                },
+                duration: 200,
+              },
+              matches: "[text*=\"后可上滑\"][text.length<16][visibleToUser=true]",
+            },
+            {
+              key: 4,
+              name: "上滑看下集文字",
+              fastQuery: true,
+              actionDelay: 2500,
+              swipeArg: {
+                start: {
+                  x: "screenWidth/2",
+                  y: "screenHeight * 0.7",
+                },
+                end: {
+                  x: "screenWidth/2",
+                  y: "screenHeight * 0.3",
+                },
+                duration: 200,
+              },
+              matches: "[text*=\"上滑看下集\"][visibleToUser=true]",
+            },
+            {
+              key: 5,
+              name: "无障碍描述兜底",
+              fastQuery: true,
+              actionDelay: 2500,
+              swipeArg: {
+                start: {
+                  x: "screenWidth/2",
+                  y: "screenHeight * 0.7",
+                },
+                end: {
+                  x: "screenWidth/2",
+                  y: "screenHeight * 0.3",
+                },
+                duration: 200,
+              },
+              matches: "[desc*=\"后可上滑\" || desc*=\"上滑看下集\"][visibleToUser=true]",
             },
           ],
         },
